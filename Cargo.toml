@@ -1,0 +1,22 @@
+[package]
+name = "factorio-autosplitter"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[features]
+fields = []   # a text field for each segment, for timers that have text fields: LiveSplit One, and OBS
+
+[dependencies]
+asr = { git = "https://github.com/LiveSplit/asr", rev = "06f244ead9d700618b5bd22b0ddb334c0c791b57", features = ["alloc", "derive"] }
+
+[profile.release]
+panic = "abort"
+strip = true
+lto = true
+
+[workspace]
+exclude = ["tests/host"]

@@ -1,0 +1,17 @@
+[package]
+name = "host"
+version = "0.1.0"
+edition = "2024"
+description = "Runs the auto splitter without a timer and prints what it does. Starts the game itself, so that it may read its memory."
+
+[dependencies]
+livesplit-auto-splitting = { git = "https://github.com/LiveSplit/livesplit-core", rev = "17490085e1c94e2b6f5bccd3d312821ff16436fb" }
+time = { version = "0.3", default-features = false }
+
+[workspace]
+
+[profile.dev]
+debug = false
+
+[profile.dev.package."*"]
+opt-level = 1

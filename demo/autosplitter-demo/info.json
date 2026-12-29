@@ -1,0 +1,9 @@
+{
+  "name": "autosplitter-demo",
+  "version": "1.0.0",
+  "title": "Autosplitter demo",
+  "author": "Thue",
+  "factorio_version": "2.1",
+  "dependencies": ["base", "! space-age"],
+  "description": "A game of about two minutes that shows everything the auto splitter can split on. Only new games are changed. Switch it off for normal games."
+}

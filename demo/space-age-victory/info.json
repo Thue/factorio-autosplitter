@@ -1,0 +1,9 @@
+{
+  "name": "space-age-victory",
+  "version": "1.0.0",
+  "title": "Space Age victory test",
+  "author": "Thue",
+  "factorio_version": "2.1",
+  "dependencies": ["base", "space-age"],
+  "description": "Type /fly in the chat: a space platform appears just before the solar system edge and flies there, and Space Age itself ends the game."
+}

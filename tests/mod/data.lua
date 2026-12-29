@@ -1,0 +1,1 @@
+data:extend{{type = "achievement", name = "as-test-popup", order = "z", icon = "__base__/graphics/achievement/logistic-network-embargo.png", icon_size = 128, localised_name = "Test popup", localised_description = "Test"}}

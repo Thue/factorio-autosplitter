@@ -1,0 +1,4 @@
+# setup.bat must have Windows line ends, also in a download of the source
+windows/setup.bat -text
+windows/setup/setup.ps1 -text
+windows/setup/triggers.txt -text

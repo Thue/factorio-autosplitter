@@ -1,0 +1,14 @@
+# What each segment waits for: NAME OF THE SEGMENT = TRIGGER
+# The names are those in LiveSplit (right click, Edit Splits). Save your splits there, and this file here: both are read again at once.
+# A segment without a line here is split by hand.
+#
+#   tech: automation                    this technology is finished (its internal name)
+#   achievement: automate-this          the popup of this achievement appears (its internal name; only if you do not have it yet)
+#   alert: Base is done                 an alert with this text appears, from a programmable speaker
+#   blueprint: Mall                     you paste the blueprint with this name
+#   victory                             the victory screen opens
+
+Automation = tech: automation
+Mall = blueprint: Mall
+Logistic science = tech: logistic-science-pack
+Rocket = victory
