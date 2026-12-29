@@ -88,7 +88,7 @@ layout, and let it show this custom variable.
 Tested with 2.0.77 and 2.1.28, on Linux and on Windows, and with 2.1.28 from Steam on Windows. Other versions may work: at the start it checks whether the game looks as expected, and if not, it says
 `this version of the game is not supported` and does nothing.
 
-Tested timers: LiveSplit 1.8.37 on Windows, LiveSplit One Desktop (December 2026) and obs-livesplit-one 0.5.3 (OBS 32.1) on Linux.
+Tested timers: LiveSplit 1.8.37 on Windows 10 and 11, LiveSplit One Desktop (December 2026) and obs-livesplit-one 0.5.3 (OBS 32.1) on Linux.
 It does not work in LibreSplit, which has another kind of auto splitters.
 
 ## Building

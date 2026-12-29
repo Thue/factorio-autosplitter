@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""windows.py <2.0.77|2.1.28> <part> : runs a part of the tests (splits, blueprint, order) in the Windows VM, with the real LiveSplit. About a minute.
-Needs the VM running and unlocked, with the shared folder connected: see connect.sh. In the VM, everything is in E:\\autosplit; the installations are E:\\factorio20 and 21."""
+"""windows.py <2.0.77|2.1.28> <part> : runs a part of the tests (splits, blueprint, order, rocket) in the Windows VM, with the real LiveSplit. About a minute.
+Started by test.sh, which connects the shared folder. In the VM, everything is in E:\\autosplit; the installations are E:\\factorio20 and 21."""
 import os, sys, time, struct, subprocess, shutil, glob
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = H + '/../../work/vm'; VM = os.environ.get('VM', 'Windows 10 (bigger C)')
 version, part = sys.argv[1:3]; k = version[0] + version[2]; V = version[:3]
@@ -35,8 +35,10 @@ master-volume=0
 shutil.copy(H + '/../../target/wasm32-wasip1/release/factorio_autosplitter.wasm', W)
 write(W + '/settings.cfg', '<?xml version="1.0" encoding="UTF-8"?><Settings version="1.8.17"><WarnOnReset>False</WarnOnReset><CheckForUpdatesOnStartup>False</CheckForUpdatesOnStartup><RecentLayouts/></Settings>')
 wasi = E.replace('E:', '/mnt/e').replace('\\', '/')
-d = open(H + '/../../work/vm/DefaultLayout.lsl', encoding='utf-8-sig').read()
-write(W + '/layout.lsl', d.replace('</Components>', f'<Component><Path>LiveSplit.AutoSplittingRuntime.dll</Path><Settings><Version>1.0</Version><ScriptPath>{E}\\factorio_autosplitter.wasm</ScriptPath><CustomSettings><Setting id="splits" type="string" value="{wasi}/splits.lss" /></CustomSettings></Settings></Component></Components>'))
+d = open(H + '/../../windows/setup/layout.lsl').read()   # the one that users get
+for a, b in ('<ScriptPath></ScriptPath>', f'<ScriptPath>{E}\\factorio_autosplitter.wasm</ScriptPath>'), ('id="splits" type="string" value=""', f'id="splits" type="string" value="{wasi}/splits.lss"'):
+    assert d.count(a) == 1; d = d.replace(a, b)
+write(W + '/layout.lsl', d)
 n = [0]
 def ps(code, wait=30, box=None):
     n[0] += 1; f = f'{W}/c{n[0]:05}'; write(f + '.t', code); os.rename(f + '.t', f + '.ps1')
@@ -44,7 +46,7 @@ def ps(code, wait=30, box=None):
         if os.path.exists(f + '.out'): s = open(f + '.out', encoding='utf-8-sig').read(); os.remove(f + '.out'); return s
         time.sleep(.02)
     raise Exception('no answer from the VM: ' + code[:100])
-# the helper of connect.sh starts our agent
+# starter.ps1 starts our agent
 b = f'{ROOT}/start.t'; write(b, R); os.rename(b, ROOT + '/start.txt')
 assert ps('1 + 1') == '2'
 print(ps(rf'''$e = '{E}'; mkdir $e\mods\as-test, $e\saves -Force | Out-Null; rm $e\achievements*.dat, $e\blueprint-storage*.dat, $e\saves\_autosave-test.zip, $e\factorio-current.log -EA 0

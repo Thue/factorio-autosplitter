@@ -16,7 +16,7 @@ Started 2026-12-29. What it does and how to install it: `README.md`. This file: 
 1. `tools/offsets.py <install>/bin/x64/factorio <windows install>/bin/x64/factorio.pdb`: compares with the tables in `src/layout.rs`, a few seconds. It says what moved.
    It does not find on Linux: map, local_player, technology_size, and forces in 2.1. If it finds nothing for an offset, look at the function that `FIND` names.
 2. Nothing moved: only test. Something moved: change the table. If the old version must still work, add a table, and put it into `tables` in `find()`.
-3. `tests/test.sh splits <install>`, `tests/test.sh blueprint <install>`, then `tests/windows/windows.py <version> <part>`. Then the versions in `README.md`.
+3. `tests/test.sh splits <install>`, `tests/test.sh blueprint <install>`, then `tests/windows/test.sh <part> <version>`. Then the versions in `README.md`.
 
 A version that does not fit is refused, not misread: `find()` looks for the offsets in the code of functions that use them (`LINUX_CHECKS`, `WINDOWS_CHECKS`), in the running game.
 Offsets below 0x80 are one byte in the code and are not checked. 2.1.8 and 2.0.64 are refused, which is right: their offsets differ.
@@ -38,7 +38,7 @@ Offsets below 0x80 are one byte in the code and are not checked. 2.1.8 and 2.0.6
 - **Order** (`Watch` in `src/lib.rs`, `due` in `src/splits.rs`): the triggers of all segments are watched all the time, and what counts is that something appears. A later segment that gets its
   trigger splits, after `skip_split` for those before it. So nothing splits again after an undo, or because it was there when the run, the map or the watching began.
 - The builds for Steam are other programs than those from factorio.com, also with the same number. Compare them too: `tools/offsets.py <factorio.pdb of Steam>`. In 2.1.28 for Windows only the random generator is elsewhere. The one for Linux, and 2.0 for Steam, were not looked at.
-- Steam on Windows starts the game as `Factorio.exe`, although the file is `factorio.exe`. The names of programs and modules may differ in upper and lower case. `EXE=Factorio.exe windows.py ...` tests that.
+- Steam on Windows starts the game as `Factorio.exe`, although the file is `factorio.exe`. The names of programs and modules may differ in upper and lower case. `EXE=Factorio.exe tests/windows/test.sh ...` tests that.
 - Memory changes while it is read: every pointer may fail, then nothing happens in that update.
 - Linux lists threads as processes: `is_process()` leaves them out, or attaching takes seconds.
 
@@ -46,7 +46,7 @@ Offsets below 0x80 are one byte in the code and are not checked. 2.1.8 and 2.0.6
 They were written for one computer, and need some setup elsewhere:
 - `GAMES`: a folder with the installs `factorio_before_2.1` (2.0.77), `factorio` (2.1.28), `factorio2_old` (2.0.64) and `factorio_test` (2.1.8). Or give the installs to `test.sh`.
 - `KIT`: a folder with the X tools (Xvfb, xdotool and so on, unpacked) in `cache/x/r/usr`, and `factorio.pdb` for each version in `cache/win/<version>/`.
-- `VM`: the name of a VirtualBox VM with Windows 10, for `windows.py`.
+- `VM`: the name of a VirtualBox VM with Windows 10, for `tests/windows/test.sh`.
 
 `tests/test.sh`: everything on Linux, about 2 minutes. Real clicks in real games on hidden displays, nothing of `~/.factorio` is used. Results in `work/<part>-<version>/result.txt`.
 - `lab.py` runs a game, `splits.py` / `blueprint.py` / `order.py` / `rocket.py` / `refuse.py` play, `host/` runs the WASM without a timer and is the parent process of the game (so that it may read it).
@@ -56,10 +56,8 @@ They were written for one computer, and need some setup elsewhere:
 - `mod/`: gives a test achievement, and runs Lua that is sent by UDP (`--enable-lua-udp`).
 - `timer.sh <LiveSplitOne> <install>`: with the real timer, look at the screenshots. It uses `linux-start.sh`, which starts the game and then becomes the timer: this way no `sudo` is needed.
 
-`tests/windows/windows.py <version> <part>`: the same tests in the VM with the real LiveSplit, about a minute, one at a time (it uses the mouse of the VM).
-- The VM must run and be unlocked. Copy `tests/windows/*.ps1`, `LiveSplit.zip` (release) and `DefaultLayout.lsl` (from its source) to `work/vm/`, share that folder as `asplit`
-  (`VBoxManage sharedfolder add <VM> --name asplit --hostpath $PWD/work/vm --transient`), and start `\\VBoxSvr\asplit\starter.ps1` in the VM
-  (a window that stays open). `work/vm/quit.txt` ends it.
+`tests/windows/test.sh`: the same tests in a VM with the real LiveSplit and the layout of `windows/setup/`, about 7 minutes, one at a time (it uses the mouse of the VM).
+- The VM must run and be unlocked. Put `LiveSplit.zip` (the release) into `work/vm/`. `test.sh` says what to start in the VM, waits for it, and ends it afterwards.
 - In the VM all is in `E:\autosplit`; the games are `E:\factorio20` and `E:\factorio21`. The LiveSplit there has no network (its update window stops everything), and
   `LiveSplit.Register.exe` is renamed (it asks for administrator rights at each start).
 - LiveSplit is asked through its pipe `\\.\pipe\LiveSplit`. **It does not answer unknown commands at all.** It can lose a command that is sent at once after connecting, so the tests wait 0.3 s. `settings.cfg` and the commands of the source are newer than the release.
